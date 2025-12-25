@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Login Page</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins', sans-serif;
+}
+
+body{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg,#667eea,#764ba2);
+}
+
+.container{
+    background:#fff;
+    padding:40px 30px;
+    width:360px;
+    border-radius:15px;
+    box-shadow:0 20px 40px rgba(0,0,0,0.3);
+    animation:fadeIn 1s ease;
+}
+
+@keyframes fadeIn{
+    from{opacity:0;transform:translateY(30px);}
+    to{opacity:1;transform:translateY(0);}
+}
+
+.title{
+    text-align:center;
+    font-weight:800;
+    font-size:20px;
+    margin-bottom:20px;
+    color:#667eea;
+}
+
+.input-box{
+    position:relative;
+    margin-bottom:25px;
+}
+
+.input-box input{
+    width:100%;
+    padding:12px;
+    border:none;
+    border-bottom:2px solid #ccc;
+    outline:none;
+}
+
+.input-box label{
+    position:absolute;
+    top:50%;
+    left:10px;
+    transform:translateY(-50%);
+    color:#999;
+    transition:0.3s;
+}
+
+.input-box input:focus ~ label,
+.input-box input:valid ~ label{
+    top:-8px;
+    font-size:12px;
+    color:#667eea;
+}
+
+button{
+    width:100%;
+    padding:12px;
+    border:none;
+    background:linear-gradient(135deg,#667eea,#764ba2);
+    color:white;
+    font-size:16px;
+    border-radius:25px;
+    cursor:pointer;
+}
+
+.msg{
+    text-align:center;
+    margin-top:15px;
+    color:green;
+    display:none;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <div class="title">Gautam Sahu Urkura Raipur</div>
+
+    <form onsubmit="saveLogin(event)">
+        <div class="input-box">
+            <input type="text" id="username" required>
+            <label>Username</label>
+        </div>
+
+        <div class="input-box">
+            <input type="password" id="password" required>
+            <label>Password</label>
+        </div>
+
+        <button type="submit">Login</button>
+    </form>
+
+    <div class="msg" id="msg">Data Saved to Firebase ✔</div>
+</div>
+
+<!-- Firebase (NO AUTH) -->
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/9.23.0/firebase-app.js";
+import { 
+  getFirestore, 
+  collection, 
+  addDoc 
+} from "https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore.js";
+
+// 🔥 Your Firebase Config
+const firebaseConfig = {
+  apiKey: "AIzaSyANvYhce7m4ECM1Q0mDlZRtP2i7tuKXje4",
+  authDomain: "gautam-login-page.firebaseapp.com",
+  projectId: "gautam-login-page",
+  storageBucket: "gautam-login-page.firebasestorage.app",
+  messagingSenderId: "391667620666",
+  appId: "1:391667620666:web:545d13dc4b2e3498658e03"
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+
+window.saveLogin = async function(e){
+    e.preventDefault();
+
+    const username = document.getElementById("username").value;
+    const password = document.getElementById("password").value;
+
+    await addDoc(collection(db, "loginData"), {
+        username: username,
+        password: password,
+        time: new Date()
+    });
+
+    document.getElementById("msg").style.display = "block";
+}
+</script>
+
+</body>
+</html>
